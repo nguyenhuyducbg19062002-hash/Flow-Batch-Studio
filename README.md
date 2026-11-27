@@ -101,6 +101,20 @@ build_release.bat
 
 Script build trong `C:\fbs-build`, vì `jlink`/`jpackage` không nhận đường dẫn có dấu như "Dự án". Kết quả:
 - `C:\fbs-build\image\FlowBatchStudio\FlowBatchStudio.exe`: bản chạy ngay, gồm JRE thu gọn + Python embeddable.
-- `dist\FlowBatchStudio-Setup-<ver>.exe`: bộ cài, tạo khi máy có Inno Setup 6.3+.
+- `dist\FlowBatchStudio-Setup-<ver>.exe`: bộ cài, tạo khi máy có Inno Setup 6.3+. Bộ cài chép kèm hướng dẫn PDF vào thư mục app (Start menu → "Flow Batch Studio - Hướng dẫn (PDF)").
+- `dist\Gui-cho-nguoi-dung\FlowBatchStudio-<ver>\`: **gói gửi người dùng**, gồm bộ cài, `HuongDan-FlowBatchStudio.pdf`, `DOC-TRUOC.txt`, `HUONG-DAN.txt` và thư mục `extension-chrome`.
+- `dist\FlowBatchStudio-<ver>.zip`: bản nén của gói trên, gửi một file là đủ.
+
+## Hướng dẫn sử dụng (PDF)
+
+`docs\HuongDan-FlowBatchStudio.pdf` có ảnh chụp giao diện thật. Nguồn nằm ở `docs\huong-dan\`: `guide.html` + `img\`.
+Sửa `guide.html` rồi in lại PDF (cần Chrome và gói `playwright-core`):
+
+```bat
+cd docs\huong-dan
+node pdf.js <thư mục playwright-core> guide.html ..\HuongDan-FlowBatchStudio.pdf
+```
+
+Ảnh được chụp từ một bản app chạy riêng: thư mục dữ liệu tạm, nền tảng "Chạy thử" (FAKE), tài khoản mẫu, cổng extension đổi sang 28321–28323 để không nối nhầm extension thật; các script chụp nằm trong `docs\huong-dan\shots\`.
 
 **Lưu ý:** launcher của jpackage (JDK 17) **không chạy được trong thư mục có chữ có dấu**. Bộ cài mặc định `C:\FlowBatchStudio` và chặn chọn thư mục có dấu. Bản chạy ngay cũng phải đặt ở đường dẫn ASCII.
