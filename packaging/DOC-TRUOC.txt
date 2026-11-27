@@ -1,0 +1,19 @@
+﻿FLOW BATCH STUDIO - ĐỌC TRƯỚC
+==============================
+
+Gói này gồm:
+  FlowBatchStudio-Setup-<phiên bản>.exe   bộ cài app
+  HuongDan-FlowBatchStudio.pdf            hướng dẫn đầy đủ, có ảnh giao diện (nên đọc)
+  HUONG-DAN.txt                           hướng dẫn dạng chữ
+  extension-chrome\                       extension Chrome "Flow Bridge" (bản sao, app cài sẵn một bản)
+
+Bắt đầu nhanh:
+  1. Giải nén cả gói ra một thư mục (chuột phải > Extract All). Không chạy bộ cài từ trong file zip.
+  2. Chạy FlowBatchStudio-Setup-....exe > Next > Install. Windows cảnh báo "đã bảo vệ PC":
+     bấm "Thông tin bổ sung" (More info) > "Vẫn chạy" (Run anyway).
+  3. Cài extension vào Chrome (chrome://extensions > bật Developer mode > Load unpacked >
+     chọn C:\FlowBatchStudio\engine\flow_ext\extension), mở flow.google.com và đăng nhập Google.
+  4. Mở app "Flow Batch Studio" ngoài Desktop, rồi làm theo file PDF từ mục 3.
+
+Yêu cầu: Windows 10/11 64-bit, Google Chrome, tài khoản Google dùng được Google Flow.
+Báo lỗi: app > Cài đặt > mở thư mục Log, gửi app.log và worker-py-*.log kèm ảnh chụp màn hình.

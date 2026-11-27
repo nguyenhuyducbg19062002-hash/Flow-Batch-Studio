@@ -90,22 +90,34 @@ if not exist "%ISCC%" (
 if not exist "%DIST%" mkdir "%DIST%"
 copy /y "%ROOT%packaging\FlowBatchStudio.iss" "%BUILD%\FlowBatchStudio.iss" >nul || goto :fail
 copy /y "%ROOT%packaging\HUONG-DAN.txt" "%BUILD%\HUONG-DAN.txt" >nul || goto :fail
+rem Huong dan PDF (docs\huong-dan\guide.html -> PDF): bo cai chep vao thu muc app + loi tat Start menu
+if exist "%ROOT%docs\HuongDan-FlowBatchStudio.pdf" copy /y "%ROOT%docs\HuongDan-FlowBatchStudio.pdf" "%BUILD%\HuongDan-FlowBatchStudio.pdf" >nul
 "%ISCC%" /Q /DAppVersion=%APP_VERSION% /DImageDir="%IMAGE%" /DIconFile="%BUILD%\app.ico" /O"%DIST%" "%BUILD%\FlowBatchStudio.iss" || goto :fail
 
-rem Goi gui nguoi dung: bo cai + thu muc extension Chrome + huong dan, nen thanh mot file zip
-set "SHARE=%BUILD%\share\FlowBatchStudio-%APP_VERSION%"
+rem Goi gui nguoi dung: dist\Gui-cho-nguoi-dung\FlowBatchStudio-<ver>\ gom bo cai + huong dan PDF + DOC-TRUOC.txt
+rem (+ HUONG-DAN.txt, thu muc extension Chrome), va ban nen dist\FlowBatchStudio-<ver>.zip cua chinh thu muc do: gui la dung duoc.
+set "SEND=%DIST%\Gui-cho-nguoi-dung"
+set "SHARE=%SEND%\FlowBatchStudio-%APP_VERSION%"
+if exist "%SEND%" rmdir /s /q "%SEND%"
 mkdir "%SHARE%" || goto :fail
 copy /y "%DIST%\FlowBatchStudio-Setup-%APP_VERSION%.exe" "%SHARE%\" >nul || goto :fail
+copy /y "%ROOT%packaging\DOC-TRUOC.txt" "%SHARE%\DOC-TRUOC.txt" >nul || goto :fail
 copy /y "%ROOT%packaging\HUONG-DAN.txt" "%SHARE%\HUONG-DAN.txt" >nul || goto :fail
+if exist "%ROOT%docs\HuongDan-FlowBatchStudio.pdf" (
+  copy /y "%ROOT%docs\HuongDan-FlowBatchStudio.pdf" "%SHARE%\HuongDan-FlowBatchStudio.pdf" >nul || goto :fail
+) else (
+  echo [CANH BAO] Chua co docs\HuongDan-FlowBatchStudio.pdf: goi gui di se thieu huong dan PDF.
+)
 robocopy "%ROOT%engine\flow_ext\extension" "%SHARE%\extension-chrome" /e /njh /njs /nfl /ndl >nul
 if errorlevel 8 goto :fail
 if exist "%DIST%\FlowBatchStudio-%APP_VERSION%.zip" del /q "%DIST%\FlowBatchStudio-%APP_VERSION%.zip"
-powershell -NoProfile -Command "Compress-Archive -Path '%SHARE%' -DestinationPath '%DIST%\FlowBatchStudio-%APP_VERSION%.zip' -Force" || goto :fail
+powershell -NoProfile -Command "Compress-Archive -LiteralPath '%SHARE%' -DestinationPath '%DIST%\FlowBatchStudio-%APP_VERSION%.zip' -Force" || goto :fail
 
 echo.
 echo ======================================================================
 echo  XONG: %DIST%\FlowBatchStudio-Setup-%APP_VERSION%.exe
-echo        Goi gui nguoi dung ^(bo cai + extension + huong dan^): %DIST%\FlowBatchStudio-%APP_VERSION%.zip
+echo        Goi gui nguoi dung ^(bo cai + huong dan PDF + extension^): %SHARE%
+echo        Ban nen cua goi tren ^(gui 1 file^): %DIST%\FlowBatchStudio-%APP_VERSION%.zip
 echo        Ban chay ngay ^(khong can cai^): %IMAGE%\FlowBatchStudio.exe
 echo ======================================================================
 exit /b 0

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hướng dẫn sử dụng Flow Batch Studio</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink: #1d2230; --muted: #5b6275; --line: #dfe2ea; --brand: #4f46e5; --brand-dark: #3730a3; --accent: #c4b5fd; --soft: #f6f7fa; --warn: #fff6e0; --warn-line: #f0c454; --tip: #eef8ef; --tip-line: #7cc68a; --bad: #fdecee; --bad-line: #e5838d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 10.5pt/1.55 "Segoe UI", Arial, sans-serif; }
+  h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+  h2 { font-size: 18pt; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--brand); break-after: avoid; }
+  h2 .num { color: var(--brand); margin-right: 6px; }
+  h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.5pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  b.ui { background: #eef0ff; color: var(--brand-dark); border-radius: 4px; padding: 0 5px; font-weight: 600; white-space: nowrap; }
+  section.chapter { break-before: page; }
+  figure { margin: 10px 0 14px; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  figure.narrow img { width: 72%; margin: 0 auto; }
+  figure.small img { width: 52%; margin: 0 auto; }
+  figure.tiny img { width: 40%; margin: 0 auto; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4px; text-align: center; }
+  .note { border-left: 4px solid; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .note b.t { display: block; margin-bottom: 2px; }
+  .note.warn { background: var(--warn); border-color: var(--warn-line); }
+  .note.tip { background: var(--tip); border-color: var(--tip-line); }
+  .note.bad { background: var(--bad); border-color: var(--bad-line); }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 30px; margin: 6px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 9pt; display: grid; place-items: center; }
+  .tree { font-family: Consolas, monospace; font-size: 9.3pt; background: #1d2230; color: #e8ebf2; border-radius: 8px; padding: 12px 14px; line-height: 1.6; white-space: pre; break-inside: avoid; }
+  .tree .c { color: #9aa3b8; }
+  .tree .k { color: var(--accent); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .two.wide-left { grid-template-columns: 1.25fr 1fr; }
+  .pill { display: inline-block; border-radius: 10px; padding: 0 7px; font-size: 9pt; font-weight: 600; white-space: nowrap; }
+  .p-done { background: #dff4e5; color: #1e6b35; } .p-q { background: #eceef3; color: #444b5c; } .p-run { background: #e0f2fe; color: #0369a1; }
+  .p-rev { background: #fff0cc; color: #8a5a00; } .p-err { background: #fde3e5; color: #a3121d; } .p-login { background: #ffedd5; color: #9a3412; }
+  /* cover */
+  .cover { height: 263mm; display: flex; flex-direction: column; justify-content: space-between; padding: 18mm 6mm 6mm; background: linear-gradient(160deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%); color: #fff; border-radius: 10px; margin: -2mm -2mm 0; }
+  .cover .logo { width: 70px; height: 70px; border-radius: 18px; background: #fff; color: var(--brand); font: 800 40px/70px "Segoe UI", Arial; text-align: center; }
+  .cover h1 { color: #fff; font-size: 34pt; margin: 22px 0 6px; letter-spacing: -0.5px; }
+  .cover .sub { font-size: 14pt; opacity: .92; max-width: 140mm; }
+  .cover ul { font-size: 11pt; opacity: .95; padding-left: 18px; }
+  .cover .meta { font-size: 10pt; opacity: .85; }
+  .toc ol { padding-left: 18px; }
+  .toc li { margin: 5px 0; font-size: 11pt; }
+  .toc li span { color: var(--muted); font-size: 9.5pt; }
+  .checklist li { list-style: none; margin-left: -18px; }
+  .checklist li::before { content: "☐ "; color: var(--brand); font-weight: 700; }
+  .flow { display: flex; gap: 6px; align-items: stretch; margin: 8px 0 12px; break-inside: avoid; }
+  .flow div { flex: 1; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 9.3pt; }
+  .flow div b { display: block; color: var(--brand); font-size: 10pt; }
+  .flow .arr { flex: none; align-self: center; background: none; border: 0; padding: 0; color: var(--muted); font-size: 14pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div>
+    <div class="logo">F</div>
+    <h1>Flow Batch Studio</h1>
+    <div class="sub">Hướng dẫn sử dụng: tạo ảnh và video hàng loạt trên Google Flow, từ cài đặt đến duyệt và đổi tên thành phẩm</div>
+  </div>
+  <ul>
+    <li>Cài app và extension Chrome "Flow Bridge"</li>
+    <li>Thêm tài khoản: Google Flow qua extension, Chrome riêng, hoặc API key</li>
+    <li>Chuẩn bị thư mục phim: file Excel prompt, ảnh có sẵn, cách đặt tên</li>
+    <li>Tạo ảnh → duyệt → đổi tên, rồi tạo video → duyệt → đổi tên</li>
+    <li>Xử lý lỗi, xem log và những điểm cần lưu ý để không mất lượt tạo</li>
+  </ul>
+  <div class="meta">Phiên bản app 1.0.0 · extension 0.4.0 · Cập nhật 27/11/2026<br>Ảnh minh hoạ chụp từ giao diện thật của app (tài khoản và email trong ảnh là tài khoản mẫu).</div>
+</div>
+
+<!-- ============ TOC ============ -->
+<section class="chapter">
+  <h2>Mục lục</h2>
+  <div class="toc"><ol>
+    <li>Cài đặt và làm quen giao diện <span>· bộ cài, các menu bên trái</span></li>
+    <li>Cài extension Chrome "Flow Bridge" <span>· một lần cho mỗi hồ sơ Chrome</span></li>
+    <li>Tài khoản <span>· extension, Chrome riêng, API key, trạng thái</span></li>
+    <li>Chuẩn bị thư mục phim <span>· cấu trúc thư mục, file Excel, tên ảnh</span></li>
+    <li>Tạo phim và nạp dữ liệu <span>· các ô trong "Thêm phim mới", trang Phim</span></li>
+    <li>Tạo ảnh: chạy → duyệt → đổi tên</li>
+    <li>Tạo video: chạy → duyệt → đổi tên</li>
+    <li>Tự làm trên Flow <span>· khi muốn tự bấm, app chỉ nhận file</span></li>
+    <li>Theo dõi tiến độ, lỗi và log</li>
+    <li>Cài đặt chung</li>
+    <li>Những điểm cần lưu ý · Câu hỏi thường gặp</li>
+  </ol></div>
+
+  <h3>Quy trình làm một tập phim (tóm tắt)</h3>
+  <ol class="steps">
+    <li>Cài app, cài extension vào Chrome, mở <code>flow.google.com</code> và đăng nhập Google (mục 1–2).</li>
+    <li>Kiểm tra trang <b class="ui">Tài khoản</b>: tài khoản Flow ở trạng thái <span class="pill p-done">Sẵn sàng</span> (mục 3).</li>
+    <li>Trang <b class="ui">Phim</b> → <b class="ui">Thêm phim mới</b> → chọn thư mục kết quả Omni của tập. App tự nạp Excel và tìm thư mục ảnh / video (mục 4–5).</li>
+    <li><b class="ui">Tạo ảnh</b> → <b class="ui">▶ Chạy tạo ảnh</b>. Ảnh về thư mục <code>Ảnh chờ duyệt</code> tên <code>1.png</code>, <code>2.png</code>…</li>
+    <li>Duyệt: đánh dấu ảnh sai để làm lại, ổn thì <b class="ui">Duyệt hết</b> / <b class="ui">Đổi tên</b>. Ảnh được đổi sang tên đúng ID (<code>CHAR-CLARA-1.png</code>) trong <code>Ảnh tham chiếu</code> (mục 6).</li>
+    <li>Ảnh đổi đồ và ảnh panel tự chạy tiếp sau khi ảnh gốc được đổi tên. Duyệt lượt tiếp theo như trên.</li>
+    <li><b class="ui">Tạo video</b> → <b class="ui">▶ Chạy tạo video</b> → duyệt → <b class="ui">Đổi tên</b>. Video vào thư mục <code>phim</code> với tên <code>EP06-S1-01.mp4</code>… (mục 7).</li>
+  </ol>
+
+  <div class="flow">
+    <div><b>Chạy</b>App gửi prompt lên Flow, tải kết quả về thư mục chờ duyệt (đặt tên theo số)</div>
+    <div class="arr">→</div>
+    <div><b>Duyệt</b>Bạn xem, đánh dấu số sai. App tạo lại đúng số đó</div>
+    <div class="arr">→</div>
+    <div><b>Đổi tên</b>File đổi sang tên đúng và chuyển vào Folder Ảnh / Folder Video</div>
+  </div>
+  <p>Ảnh và video chạy riêng, mỗi phần có nút Chạy / Tạm dừng và ba bước giống nhau.</p>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="chapter">
+  <h2><span class="num">1</span>Cài đặt và làm quen giao diện</h2>
+  <h3>Yêu cầu</h3>
+  <ul>
+    <li>Windows 10 / 11 bản 64-bit, có <b>Google Chrome</b>.</li>
+    <li>Tài khoản Google dùng được Google Flow (<code>flow.google.com</code>), có đủ lượt tạo ảnh / video.</li>
+    <li>Không cần cài Java hay Python: bộ cài đã có sẵn.</li>
+  </ul>
+  <h3>Cài app</h3>
+  <ol class="steps">
+    <li>Nếu nhận file <code>.zip</code>: chuột phải → <b>Extract All</b> (Giải nén) ra một thư mục. <b>Không chạy bộ cài từ bên trong file zip.</b></li>
+    <li>Bấm đúp <code>FlowBatchStudio-Setup-1.0.0.exe</code> → <b>Next</b> → <b>Install</b>.</li>
+    <li>Nếu Windows hiện màn hình xanh "Windows đã bảo vệ PC của bạn": bấm <b>Thông tin bổ sung</b> (More info) → <b>Vẫn chạy</b> (Run anyway). Bộ cài chưa ký số nên Windows cảnh báo, không phải virus.</li>
+    <li>Mặc định app cài vào <code>C:\FlowBatchStudio</code>. Nếu đổi chỗ cài, <b>đường dẫn không được có chữ có dấu</b> (bộ cài sẽ chặn).</li>
+    <li>Mở app bằng biểu tượng <b>Flow Batch Studio</b> ngoài Desktop hoặc Start menu. App mở trong cửa sổ riêng.</li>
+  </ol>
+  <p>Start menu có thêm hai mục: <b>Flow Batch Studio - Extension Chrome</b> (mở thư mục extension, dùng ở mục 2) và <b>Flow Batch Studio - Hướng dẫn</b>.</p>
+
+  <h3>Các màn hình</h3>
+  <figure><img src="img/04-accounts.jpg"><figcaption>Hình 1.1 · Cửa sổ app: menu bên trái, phim đang chọn, bảng đếm của phim, trạng thái ở góc phải trên.</figcaption></figure>
+  <table>
+    <tr><th style="width:26%">Menu</th><th>Dùng để</th></tr>
+    <tr><td><b>Tài khoản</b></td><td>Xem / thêm tài khoản Google Flow hoặc API, trạng thái từng tài khoản.</td></tr>
+    <tr><td><b>Phim</b></td><td>Tạo phim (một tập), chọn thư mục, nạp file prompt, xem tiến độ cả phim.</td></tr>
+    <tr><td><b>Tạo ảnh</b></td><td>Chạy tạo ảnh tham chiếu / panel, duyệt, làm lại, đổi tên.</td></tr>
+    <tr><td><b>Tạo video</b></td><td>Chạy tạo video từ prompt có ảnh @ID, duyệt, làm lại, đổi tên.</td></tr>
+    <tr><td><b>Tự làm trên Flow</b></td><td>Bạn tự thao tác trên Flow, app chỉ đưa prompt và nhận file tải về.</td></tr>
+    <tr><td><b>Cài đặt</b></td><td>Model Flow, tốc độ thao tác, số worker, thời gian nghỉ, thư mục log.</td></tr>
+  </table>
+  <ul>
+    <li><b>Phim đang chọn</b> (trên cùng bên trái): mọi màn Tạo ảnh / Tạo video làm việc với phim này.</li>
+    <li>Khung <b>Phim này · ảnh / video</b>: số mục Chờ chạy / Đang tạo / Chờ duyệt / Đã đổi tên / Lỗi, dạng <code>ảnh / video</code>.</li>
+    <li>Góc phải trên: <span class="pill p-done">Sẵn sàng</span> là app chạy bình thường; <b>4/5 tài khoản</b> là số tài khoản sẵn sàng / tổng số.</li>
+    <li>Tắt app: nút <b class="ui">Thoát ứng dụng</b> ở góc trái dưới, hoặc đóng cửa sổ. Mục đang tạo dở sẽ chạy lại ở lần mở sau.</li>
+  </ul>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chapter">
+  <h2><span class="num">2</span>Cài extension Chrome "Flow Bridge"</h2>
+  <p>Extension là cầu nối giữa app và tab Google Flow trong Chrome của bạn: app gửi lệnh, extension tải ảnh tham chiếu lên, dán prompt, gắn ảnh @tag, bấm Tạo rồi gửi file về app. Cài <b>một lần</b> cho mỗi hồ sơ Chrome.</p>
+  <div class="two wide-left">
+    <div>
+      <ol class="steps">
+        <li>Start menu → <b>Flow Batch Studio - Extension Chrome</b>: mở thư mục <code>C:\FlowBatchStudio\engine\flow_ext\extension</code>.</li>
+        <li>Mở Chrome, gõ vào thanh địa chỉ: <code>chrome://extensions</code></li>
+        <li>Bật <b>Chế độ dành cho nhà phát triển</b> (Developer mode) ở góc phải trên.</li>
+        <li>Bấm <b>Tải tiện ích đã giải nén</b> (Load unpacked) → chọn đúng thư mục extension ở bước 1.</li>
+        <li>Ghim extension <b>Flow Batch Studio – Flow Bridge</b> lên thanh công cụ. Bấm vào biểu tượng để mở bảng bên phải (Hình 2.1).</li>
+        <li>Chrome → Cài đặt → Tải xuống: nên <b>tắt</b> "Hỏi vị trí lưu từng tệp trước khi tải xuống".</li>
+        <li>Khi Chrome hỏi "flow.google.com muốn tải nhiều tệp": bấm <b>Cho phép</b> (Allow) một lần.</li>
+        <li>Mở <code>https://flow.google.com</code>, đăng nhập Google. Chỉ để <b>một tab Flow</b>.</li>
+      </ol>
+      <h3>Bảng Flow Bridge cho biết gì</h3>
+      <ul>
+        <li><b>App Flow Batch Studio: Đã kết nối</b>: app đang mở. Chưa kết nối thì mở app; extension tự nối lại mỗi 5 giây, hoặc bấm <b class="ui">Kết nối lại app</b>.</li>
+        <li><b>Tài khoản Google</b>: email đang đăng nhập trên Flow. Chưa đọc được thì mở tab Flow đã đăng nhập.</li>
+        <li><b>Tab Flow</b>: chưa mở thì bấm <b class="ui">Mở tab Flow</b>.</li>
+        <li><b>Cảnh đang chạy</b>, thống kê và nhật ký từng bước.</li>
+      </ul>
+    </div>
+    <figure><img src="img/25-extension-panel.jpg"><figcaption>Hình 2.1 · Bảng Flow Bridge khi app đang chạy một video.</figcaption></figure>
+  </div>
+  <div class="note warn"><b class="t">Khi app đang chạy</b>Đừng bấm hay gõ trên tab Flow. Dòng "Flow Batch Studio đã bắt đầu gỡ lỗi trình duyệt này" ở đầu tab là bình thường: bấm <b>Hủy</b> trên dải đó sẽ làm app dừng điều khiển tab.</div>
+  <div class="note tip"><b class="t">Cập nhật extension</b>Khi nhận bản app mới: chép thư mục extension mới đè lên thư mục cũ, rồi bấm nút tải lại (↻) của extension trong <code>chrome://extensions</code>. Làm trong <b>mỗi</b> hồ sơ Chrome có cài extension.</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chapter">
+  <h2><span class="num">3</span>Tài khoản</h2>
+  <p>App có ba cách dùng tài khoản. Cách chọn nằm ở ô <b>Nền tảng</b> của từng phim (mục 5).</p>
+  <table>
+    <tr><th style="width:27%">Nền tảng</th><th>Tài khoản lấy từ đâu</th><th style="width:28%">Khi nào dùng</th></tr>
+    <tr><td><b>Google Flow qua Extension</b> (mặc định, khuyên dùng)</td><td>Chrome của bạn. Không cần thêm tài khoản: extension tự báo email, app tự thêm dòng <b>Flow (Extension)</b>.</td><td>Dùng hằng ngày.</td></tr>
+    <tr><td><b>Google Flow (trình duyệt Chrome)</b></td><td>App tự mở Chrome với hồ sơ riêng cho từng tài khoản; bạn đăng nhập một lần bằng nút <b class="ui">Đăng nhập</b>.</td><td>Khi không dùng extension.</td></tr>
+    <tr><td><b>Google AI Studio / Vertex AI / Seedance</b></td><td>API key (hoặc file service-account với Vertex).</td><td>Chạy qua API trả phí theo lượt.</td></tr>
+  </table>
+  <figure><img src="img/01-accounts-start.jpg"><figcaption>Hình 3.1 · Trang Tài khoản. Hai dòng "Flow (Extension)" do app tự tạo khi extension kết nối.</figcaption></figure>
+
+  <h3>Nhiều tài khoản Google chạy cùng lúc (qua extension)</h3>
+  <ol class="steps">
+    <li>Mỗi tài khoản Google dùng <b>một hồ sơ (profile) Chrome riêng</b>: Chrome → ảnh đại diện góc phải trên → <b>Thêm</b>.</li>
+    <li>Trong <b>mỗi</b> hồ sơ: cài extension như mục 2, mở <code>flow.google.com</code>, đăng nhập đúng tài khoản của hồ sơ đó.</li>
+    <li>Khoảng 10 giây sau, trang Tài khoản tự có mỗi email một dòng <b>Flow (Extension)</b>, trạng thái <span class="pill p-done">Sẵn sàng</span>.</li>
+    <li>Trang <b>Cài đặt</b> → <b>Số worker chạy song song</b> phải lớn hơn hoặc bằng số hồ sơ Chrome (ví dụ 3 tài khoản thì đặt 3). Ô <b>Song song</b> của phim cũng phải đủ.</li>
+  </ol>
+  <p>App chia cảnh cho tài khoản đang rảnh; tài khoản nào xong trước nhận cảnh tiếp theo. Đóng một hồ sơ Chrome thì tài khoản đó tạm nghỉ, mở lại thì dùng tiếp. Không muốn dùng một tài khoản: bấm <b class="ui">Tắt</b> (đừng Xóa, vì Chrome còn mở thì app lại tự thêm).</p>
+  <div class="note tip"><b class="t">Dự án trên Flow</b>Dự án Flow của tài khoản này tài khoản khác không mở được, nên app tự tạo và nhớ <b>một dự án Flow riêng cho từng tài khoản</b> của phim. Bạn không cần tạo dự án trước.</div>
+</section>
+
+<section>
+  <h3>Thêm tài khoản bằng tay</h3>
+  <div class="two">
+    <figure><img src="img/02-account-dialog.jpg"><figcaption>Hình 3.2 · Thêm tài khoản Google Flow (trình duyệt Chrome).</figcaption></figure>
+    <figure><img src="img/03-account-api-dialog.jpg"><figcaption>Hình 3.3 · Thêm tài khoản API (ví dụ Seedance).</figcaption></figure>
+  </div>
+  <p><b>Google Flow (trình duyệt):</b> bấm <b class="ui">+ Thêm tài khoản</b>, nhập email, bấm <b class="ui">Lưu</b>. Sau đó ở dòng tài khoản bấm <b class="ui">Đăng nhập</b> → Chrome mở với hồ sơ riêng → đăng nhập Google, mở thử Flow → <b>đóng cửa sổ Chrome đó</b>. App tự kiểm tra và chuyển sang "Sẵn sàng". Chưa đổi thì bấm <b class="ui">Kiểm tra lại</b>; <b class="ui">Đã đăng nhập xong</b> chỉ dùng để ép trạng thái khi bạn chắc chắn. App <b>không lưu mật khẩu</b> Google.</p>
+  <p><b>Tài khoản API:</b> đặt tên bất kỳ (không cần email), dán API key, chọn model (để trống = model mặc định). Key chỉ lưu trong máy này và không hiện lại.</p>
+  <table>
+    <tr><th style="width:30%">Ô</th><th>Ý nghĩa</th></tr>
+    <tr><td>Ưu tiên</td><td>Số nhỏ được dùng trước. Hết lượt thì cảnh tự chuyển sang tài khoản kế tiếp.</td></tr>
+    <tr><td>Số lệnh chạy cùng lúc (1–5)</td><td>1 = làm lần lượt. Từ 2: trong lúc Flow đang tạo lệnh này, app gửi tiếp lệnh sau trên cùng tài khoản, lệnh nào xong trước tải trước. Gói ULTRA đã thử ổn với 3. Gửi dồn làm hết lượt nhanh hơn và <b>dễ bị Google để ý hơn</b>: nên bắt đầu với 2.</td></tr>
+    <tr><td>Proxy</td><td>Tuỳ chọn, dạng <code>ip:port</code>, <code>ip:port:user:pass</code> hoặc <code>http://user:pass@ip:port</code>. Đây không phải chỗ nhập mật khẩu Google.</td></tr>
+  </table>
+
+  <h3>Trạng thái tài khoản</h3>
+  <table>
+    <tr><th style="width:24%">Trạng thái</th><th>Ý nghĩa · cần làm gì</th></tr>
+    <tr><td><span class="pill p-done">Sẵn sàng</span></td><td>Dùng được.</td></tr>
+    <tr><td><span class="pill p-run">Đang chạy</span></td><td>Đang làm một cảnh. Không xoá / đăng nhập lại lúc này.</td></tr>
+    <tr><td><span class="pill p-rev">Tạm nghỉ</span></td><td>Hết lượt, hoặc Flow báo "hoạt động bất thường". Có giờ "tới …": hết giờ app tự dùng lại. Muốn dùng ngay: <b class="ui">Bật lại</b>.</td></tr>
+    <tr><td><span class="pill p-login">Cần đăng nhập</span></td><td>Phiên Google hết hạn. Bấm <b class="ui">Đăng nhập</b> (Chrome riêng) hoặc đăng nhập lại trên tab Flow (extension).</td></tr>
+    <tr><td><span class="pill p-q">Đã tắt</span></td><td>Bạn đã bấm Tắt. Bấm <b class="ui">Bật lại</b> để dùng.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chapter">
+  <h2><span class="num">4</span>Chuẩn bị thư mục phim</h2>
+  <p>Mỗi phim (một tập) là một thư mục kết quả của Omni-Flash-Pipeline. Chọn thư mục này khi tạo phim là đủ: app tự tìm file prompt và hai thư mục ảnh / video.</p>
+  <div class="tree"><span class="k">D:\Phim\KB Hà. Tập 6\</span>
+├── reference-prompts.xlsx      <span class="c">← prompt tạo ảnh nhân vật / bối cảnh / đạo cụ</span>
+├── prompt-anh-panel.xlsx       <span class="c">← prompt tạo ảnh panel (tuỳ chọn)</span>
+├── all-video-prompts.xlsx      <span class="c">← prompt video, mỗi dòng một video</span>
+├── <span class="k">Ảnh tham chiếu\</span>              <span class="c">← Folder Ảnh: ảnh đã duyệt, tên đúng ID (CHAR-CLARA-1.png)</span>
+├── <span class="k">Ảnh chờ duyệt\</span>               <span class="c">← app tự tạo: ảnh mới tải về 1.png, 2.png…</span>
+│   └── lỗi\                    <span class="c">← kéo ảnh sai vào đây để làm lại</span>
+├── <span class="k">phim\</span>                        <span class="c">← Folder Video: video đã duyệt (EP06-S1-01.mp4)</span>
+└── <span class="k">Video chờ duyệt\</span>             <span class="c">← app tự tạo: video mới tải về 1.mp4, 2.mp4…</span>
+    └── lỗi\</div>
+  <ul>
+    <li>Folder Ảnh được nhận theo tên thư mục con chứa "ảnh", "tham chiếu", "reference", "image"… (không phân biệt hoa thường, có dấu hay không). Folder Video: "phim", "video", "clip", "movie"… Chưa có thì app tạo <code>Ảnh tham chiếu</code> và <code>phim</code>.</li>
+    <li>Thư mục chờ duyệt mặc định nằm cạnh hai folder trên; đổi được trong <b class="ui">Sửa phim</b>.</li>
+  </ul>
+
+  <h3>Cột trong file Excel</h3>
+  <table>
+    <tr><th style="width:24%">File</th><th>Cột bắt buộc</th><th style="width:34%">Ghi chú</th></tr>
+    <tr><td><code>reference-prompts.xlsx</code></td><td><b>Reference ID</b> · <b>Prompt tạo reference</b><br>(thêm: STT, Chú thích ID nhân vật)</td><td>Mỗi dòng một ảnh. ID là tên file sau khi đổi tên.</td></tr>
+    <tr><td><code>prompt-anh-panel.xlsx</code></td><td><b>Ảnh</b> · <b>Nội dung prompt ảnh</b> · <b>Reference IDs</b></td><td>Ảnh panel PANEL-1, PANEL-2… gắn các ảnh trong Reference IDs.</td></tr>
+    <tr><td><code>all-video-prompts.xlsx</code></td><td><b>STT segment</b> · <b>Nội dung prompt của segment</b> · <b>Reference IDs</b> · <b>Ghi chú</b> (hoặc "Tóm tắt segment (tiếng Việt)")</td><td>Mỗi dòng một video, đúng thứ tự STT.</td></tr>
+  </table>
+  <p>Ví dụ một dòng trong <code>all-video-prompts.xlsx</code>:</p>
+  <table>
+    <tr><th>STT segment</th><th>Nội dung prompt của segment</th><th>Ghi chú</th><th>Reference IDs</th></tr>
+    <tr><td>1</td><td class="mono" style="font-size:8.5pt">STT - 1. IMAGE KEY …: @PANEL-1 = THE STILLS … @CHAR-CLARA-1 = CLARA … @CHAR-BRAD-1 = BRAD …</td><td>Cảnh EP06-S1<br>1. Cửa đóng, Clara mở cửa bước vào…</td><td>PANEL-1; CHAR-CLARA-1; CHAR-BRAD-1; CHAR-VANESSA-1</td></tr>
+  </table>
+
+  <h3>Quy tắc đặt tên</h3>
+  <ul>
+    <li><b>ID ảnh</b> gồm chữ HOA, số và gạch nối, ví dụ <code>CHAR-CLARA-1</code>, <code>LOC-3</code>, <code>PROP-4</code>, <code>PANEL-12</code>. Không dấu, không khoảng trắng. ID trùng nhau trong một file sẽ bị báo lỗi khi nạp.</li>
+    <li><b>Ảnh đổi đồ</b> (prompt bắt đầu bằng <code>OUTFIT VARIANT</code>, ví dụ <code>CHAR-CLARA-2</code> tạo từ <code>CHAR-CLARA-1</code>) gắn ảnh gốc, nên chỉ chạy sau khi ảnh gốc đã được duyệt và đổi tên.</li>
+    <li><b>Trong prompt video</b>, mỗi ảnh cần gắn được khai báo dạng <code>@ID = …</code> ở phần IMAGE KEY. App upload ảnh và gắn chip theo đúng thứ tự khai báo.</li>
+    <li><b>Tên video</b> lấy từ dòng đầu cột Ghi chú: <code>Cảnh EP06-S1</code> → các video của cảnh đó thành <code>EP06-S1-01.mp4</code>, <code>EP06-S1-02.mp4</code>… theo thứ tự STT. Không có dòng "Cảnh …" thì app đặt tên theo mã phim + STT.</li>
+    <li><b>Ảnh có sẵn</b> (không cần tạo): đặt tên đúng ID, ví dụ <code>CHAR-CALEB-1.png</code>, <code>LOC-1.jpg</code>, rồi dùng <b class="ui">Thêm ảnh có sẵn</b>. Nhận đuôi <code>.png .jpg .jpeg .webp</code>.</li>
+  </ul>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chapter">
+  <h2><span class="num">5</span>Tạo phim và nạp dữ liệu</h2>
+  <div class="two">
+    <figure><img src="img/06-project-modal.jpg"><figcaption>Hình 5.1 · Thêm phim mới: chọn thư mục kết quả Omni, app tự quét.</figcaption></figure>
+    <figure><img src="img/06b-project-modal-bottom.jpg"><figcaption>Hình 5.2 · Phần dưới: nền tảng, song song, tỉ lệ, video.</figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li>Trang <b class="ui">Phim</b> → <b class="ui">+ Thêm phim mới</b>.</li>
+    <li>Ô <b>Thư mục kết quả của Omni-Flash-Pipeline</b>: bấm <b class="ui">Chọn folder</b> và chọn thư mục của tập. App báo tìm thấy mấy file prompt, dùng thư mục ảnh / video nào, rồi tự điền <b>Tên phim</b>, <b>Folder Ảnh</b>, <b>Folder Video</b>.</li>
+    <li>Chọn <b>Chế độ chạy</b>, <b>Nền tảng</b> và các ô khác (bảng dưới), bấm <b class="ui">Tạo phim</b>.</li>
+  </ol>
+  <table>
+    <tr><th style="width:28%">Ô</th><th>Ý nghĩa</th></tr>
+    <tr><td>Chế độ chạy</td><td><b>Chạy ngầm</b>: app tự tạo và lưu. <b>Mở Flow</b>: app điền sẵn trên Flow, bạn tự bấm Tạo; file tải về được app tự nhận.</td></tr>
+    <tr><td>Xong hết ảnh rồi mới tạo video</td><td>Bật: tạo toàn bộ ảnh trước rồi mới tạo video. Tắt (chạy theo cảnh): cảnh nào đủ ảnh thì tạo video ngay, cảnh nào thiếu ảnh thì tạo đúng ảnh đó trước.</td></tr>
+    <tr><td>Nền tảng</td><td>Xem bảng ở mục 3. Mặc định <b>Google Flow qua Extension</b>.</td></tr>
+    <tr><td>Song song</td><td>Số mục chạy cùng lúc của cả phim. Không vượt quá tổng số lệnh các tài khoản sẵn sàng chạy được.</td></tr>
+    <tr><td>Số lần thử</td><td>Số lần tự thử lại khi một mục lỗi tạm thời (mặc định 3).</td></tr>
+    <tr><td>Tỉ lệ · Độ dài · Chất lượng</td><td>Tỉ lệ khung (16:9 / 9:16 / 1:1). Độ dài video: để "Mặc định" vì prompt Omni đã ghi thời lượng. Chất lượng tải video về: 480p / 720p / 1080p.</td></tr>
+  </table>
+  <div class="note tip"><b class="t">Quy tắc của app</b>Video chỉ được tạo khi <b>đủ ảnh tham chiếu</b> (ảnh có sẵn hoặc ảnh app đã tạo và đã đổi tên). Thiếu ảnh nào thì app tạo ảnh đó trước.</div>
+</section>
+
+<section>
+  <h3>Trang Phim</h3>
+  <figure><img src="img/07-project.jpg"><figcaption>Hình 5.3 · Trang Phim: tiến độ ảnh / video, số đếm theo trạng thái, các thư mục, cảnh báo thiếu ảnh.</figcaption></figure>
+  <ul>
+    <li><b>Ảnh đã tạo / Video đã tạo</b>: thanh tiến độ của cả phim.</li>
+    <li><b>Thư mục</b>: bấm <b class="ui">Mở</b> để mở nhanh thư mục nguồn, thư mục chờ duyệt, Folder Ảnh, Folder Video.</li>
+    <li><b>Thiếu N ảnh gốc</b> (khung đỏ): có cảnh cần ảnh nhưng không có prompt tạo ảnh đó (ví dụ <code>PROP-4</code>). Đưa ảnh vào bằng <b class="ui">Thêm ảnh có sẵn</b>.</li>
+  </ul>
+  <figure><img src="img/07b-project-bottom.jpg"><figcaption>Hình 5.4 · Nạp dữ liệu, các nút hành động và Cài đặt phim.</figcaption></figure>
+  <table>
+    <tr><th style="width:30%">Nút</th><th>Dùng để</th></tr>
+    <tr><td>Nạp cả thư mục phim</td><td>Nạp một lần mọi file prompt (.xlsx, .txt) và ảnh có sẵn trong thư mục tập.</td></tr>
+    <tr><td>Thêm file ảnh / Thêm file video</td><td>Nạp riêng một file Excel hoặc .txt.</td></tr>
+    <tr><td>Thêm ảnh có sẵn</td><td>Chọn thư mục ảnh đặt tên theo ID: không phải tạo lại.</td></tr>
+    <tr><td>Nhập thủ công</td><td>Dán prompt, mỗi dòng một mục (xem Hình 6.2).</td></tr>
+    <tr><td>Ảnh → Video theo thư mục con</td><td>Mỗi thư mục con là một nhóm ảnh, file <code>[tên-thư-mục].txt</code> là prompt.</td></tr>
+    <tr><td>Nạp lại tất cả từ thư mục Omni</td><td>Sau khi sửa Excel: mục nào đổi prompt sẽ được đưa về hàng đợi tạo lại.</td></tr>
+    <tr><td>Thử lại mục lỗi</td><td>Đưa mọi mục Lỗi / Đã huỷ về hàng đợi.</td></tr>
+    <tr><td>Kiểm tra file thiếu/hỏng</td><td>Tìm file đã đổi tên bị mất / hỏng trong Folder Ảnh / Video và tạo lại đúng mục đó.</td></tr>
+    <tr><td>Xóa phim</td><td>Chỉ xoá khỏi app. File ảnh / video đã lưu <b>không</b> bị xoá.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chapter">
+  <h2><span class="num">6</span>Tạo ảnh: chạy → duyệt → đổi tên</h2>
+  <figure><img src="img/13-images-top.jpg"><figcaption>Hình 6.1 · Màn Tạo ảnh: nút chạy, số đếm, ba bước Nạp prompt · Duyệt trong thư mục · Đổi tên &amp; chuyển.</figcaption></figure>
+  <h3>Bước 1 · Chạy</h3>
+  <ol class="steps">
+    <li>Prompt ảnh đã nạp ở trang Phim. Muốn thêm: <b class="ui">Thêm Excel</b> hoặc <b class="ui">Dán prompt</b>.</li>
+    <li>Bấm <b class="ui">▶ Chạy tạo ảnh</b>. Ảnh tạo xong về thư mục <code>Ảnh chờ duyệt</code>, tên theo số thứ tự <code>1.png</code>, <code>2.png</code>… đúng thứ tự file Excel.</li>
+    <li>Ảnh đổi đồ (OUTFIT VARIANT) và ảnh panel cần ảnh gốc sẽ <b>chờ</b>: dòng vàng "31 ảnh đang chờ ảnh gốc" là bình thường. Đổi tên xong ảnh gốc thì chúng tự chạy tiếp.</li>
+    <li>Chạy hết phần có thể chạy, app tự dừng và nhắc bước tiếp. Bấm <b class="ui">Tạm dừng</b> bất cứ lúc nào: mục đang tạo chạy nốt, không mở mục mới.</li>
+  </ol>
+  <figure class="small"><img src="img/09-paste-dialog.jpg"><figcaption>Hình 6.2 · Dán prompt: mỗi dòng <code>ID: prompt</code> hoặc <code>ID | prompt</code>. Không ghi ID thì app tự đặt ANH-1, ANH-2…</figcaption></figure>
+  <p>Ô số đếm bấm được để lọc danh sách: Tổng · Chờ chạy · Đang tạo · Chờ duyệt · Lỗi · Đã đổi tên.</p>
+</section>
+
+<section>
+  <h3>Bước 2 · Duyệt</h3>
+  <figure><img src="img/14-review-grid.jpg"><figcaption>Hình 6.3 · Duyệt nhanh: mỗi ô là một ảnh chờ duyệt, số ở góc là tên file trong thư mục chờ duyệt, dưới là tên sau khi đổi.</figcaption></figure>
+  <p>Có ba cách báo ảnh sai, chọn cách nào tiện:</p>
+  <ul>
+    <li><b>Trong app (khu Duyệt nhanh):</b> bấm vào ảnh sai để đánh dấu <span class="pill p-err">Lỗi</span> (bấm lại để bỏ), ghi chú cần sửa nếu muốn, rồi bấm <b class="ui">Làm lại N ảnh lỗi</b>. Kính lúp ở góc ảnh để xem to.</li>
+    <li><b>Trong thư mục:</b> bấm <b class="ui">Mở</b> ở ô thư mục chờ duyệt, kéo file sai vào thư mục con <code>lỗi</code>. App kiểm tra mỗi 20 giây và tự tạo lại đúng số đó.</li>
+    <li><b>Nhập số:</b> ô "Hoặc nhập số bị sai", ví dụ <code>5, 12, 30-33</code> → <b class="ui">Làm lại các số này</b>.</li>
+  </ul>
+  <p>File cũ được cất vào <code>lỗi\đã xử lý</code>; bản mới về <b>đúng tên số cũ</b>, nên thứ tự không bị xáo.</p>
+  <div class="two">
+    <figure><img src="img/15-review-marked.jpg"><figcaption>Hình 6.4 · Đã đánh dấu 2 ảnh lỗi kèm ghi chú.</figcaption></figure>
+    <figure><img src="img/16-preview.jpg"><figcaption>Hình 6.5 · Xem to một ảnh (bấm ra ngoài để đóng).</figcaption></figure>
+  </div>
+  <div class="note warn"><b class="t">Mỗi lần làm lại là một lượt tạo mới</b>Làm lại tốn lượt / credit như lần tạo đầu. Nên ghi chú rõ cần sửa gì, hoặc sửa prompt (Hình 6.6) để lần sau ra đúng.</div>
+</section>
+
+<section>
+  <h3>Bước 3 · Đổi tên</h3>
+  <ul>
+    <li>Ổn hết: bấm <b class="ui">Duyệt hết N ảnh</b> ở khu Duyệt nhanh (hoặc <b class="ui">Duyệt N ảnh còn lại</b> khi đã đánh dấu lỗi), hoặc <b class="ui">Đổi tên N file</b> ở cột bước 3.</li>
+    <li><code>5.png</code> được đổi thành tên đúng Reference ID (<code>CHAR-CLARA-1.png</code>) và chuyển vào Folder Ảnh (<code>Ảnh tham chiếu</code>).</li>
+    <li>Mục chưa tạo xong / đang lỗi được giữ lại, đổi tên sau.</li>
+    <li><b>Chỉ ảnh đã đổi tên</b> mới được dùng để gắn @tag cho ảnh đổi đồ và video.</li>
+  </ul>
+
+  <h3>Danh sách ảnh và sửa prompt</h3>
+  <figure><img src="img/18-image-detail.jpg"><figcaption>Hình 6.6 · Bấm "Chi tiết" ở một dòng: sửa prompt, xem ảnh gốc cần gắn, thêm ảnh bằng "+".</figcaption></figure>
+  <ul>
+    <li>Ô tìm kiếm nhận số (<code>5</code>, <code>10-20</code>) hoặc ID (<code>CHAR-CLARA-1</code>).</li>
+    <li><b class="ui">Chi tiết</b>: sửa prompt rồi bấm <b class="ui">Lưu &amp; tạo lại</b>. Ảnh gốc / ảnh tham chiếu hiện bên phải; ô <b>+ Thêm ảnh</b> để gắn thêm ảnh tay.</li>
+    <li>Nút ↻ ở cuối dòng: tạo lại riêng mục đó. Khi đang tạo, nút ✕ để huỷ lượt đang tạo.</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chapter">
+  <h2><span class="num">7</span>Tạo video: chạy → duyệt → đổi tên</h2>
+  <p>Giống hệt phần ảnh. Khác biệt: mỗi <code>@ID</code> trong prompt được upload từ <b>Folder Ảnh</b> và gắn thành chip ảnh trên Flow, đúng thứ tự khai báo.</p>
+  <figure><img src="img/10-videos-start.jpg"><figcaption>Hình 7.1 · Trước khi duyệt ảnh: "16 video còn thiếu ảnh tham chiếu", cột Ảnh tham chiếu báo 0/4 và tên ảnh còn thiếu.</figcaption></figure>
+  <ul>
+    <li>Video <b>chỉ dùng ảnh đã Đổi tên</b> sang Folder Ảnh (hoặc ảnh có sẵn), không dùng ảnh còn chờ duyệt. Vì vậy hãy duyệt xong ảnh trước.</li>
+    <li>Video thiếu ảnh thì chờ; phần video tự dừng và báo "N video chưa chạy được vì thiếu ảnh tham chiếu". Thiếu ảnh không có prompt: bấm <b class="ui">Thêm ảnh có sẵn</b>.</li>
+    <li>Đủ ảnh thì dòng chuyển thành "Đủ ảnh tham chiếu cho mọi video". Bấm <b class="ui">▶ Chạy tạo video</b>.</li>
+  </ul>
+  <figure><img src="img/21-videos-review.jpg"><figcaption>Hình 7.2 · Duyệt nhanh video: số ở góc là <code>1.mp4</code>, <code>2.mp4</code>…; dưới là tên sau khi đổi. Danh sách hiện tên cảnh và mô tả tiếng Việt.</figcaption></figure>
+</section>
+
+<section>
+  <figure><img src="img/22-video-detail.jpg"><figcaption>Hình 7.3 · Chi tiết một video: prompt và các ảnh tham chiếu sẽ upload lên Flow theo thứ tự 1, 2, 3, 4.</figcaption></figure>
+  <ul>
+    <li>Duyệt video sai: bấm đánh dấu trong Duyệt nhanh, kéo file vào <code>Video chờ duyệt\lỗi</code>, hoặc nhập số. Giống phần ảnh.</li>
+    <li>Ổn hết: <b class="ui">Duyệt hết N video</b> hoặc <b class="ui">Đổi tên N file</b>. <code>5.mp4</code> đổi thành tên cảnh + số thứ tự trong cảnh (<code>EP06-S1-05.mp4</code>) và chuyển vào Folder Video (<code>phim</code>).</li>
+  </ul>
+  <figure><img src="img/23-videos-done.jpg"><figcaption>Hình 7.4 · Sau khi đổi tên: mọi video <span class="pill p-done">Đã đổi tên</span>.</figcaption></figure>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chapter">
+  <h2><span class="num">8</span>Tự làm trên Flow</h2>
+  <p>Dùng khi bạn muốn tự thao tác trên Google Flow (ví dụ cảnh khó, cần chỉnh tay). App đưa từng cảnh, bạn làm trên Flow, app tự nhận file tải về và đặt đúng tên.</p>
+  <figure><img src="img/11-manual.jpg"><figcaption>Hình 8.1 · Màn Tự làm trên Flow.</figcaption></figure>
+  <ol class="steps">
+    <li>Nếu phim đang chạy tự động, bấm <b class="ui">Tạm dừng chạy tự động</b> trước để app không làm trùng cảnh với bạn.</li>
+    <li>Chọn <b>Theo cảnh</b> hoặc <b>Chỉ làm ảnh</b> (làm xong ảnh rồi mới sang video).</li>
+    <li><b>1. Tải ảnh lên dự án Flow</b>: bấm mở ảnh cần tải, chọn hết (Ctrl+A) rồi kéo vào mục Uploads của Flow.</li>
+    <li><b>2. Dán prompt, gắn tag, bấm Tạo</b>: <b class="ui">Copy prompt</b>, dán vào Flow, gắn từng <code>@ID</code> và tick ô tương ứng.</li>
+    <li><b>3. Tải xuống</b>: tải kết quả trên Flow. App thấy file mới trong thư mục Downloads (ô <b>Tự nhận file tải về</b>) và lưu đúng tên. Không thấy thì <b>Chọn file khác…</b> hoặc <b>Tìm file tải trong 30 phút trước</b>.</li>
+  </ol>
+  <p><b class="ui">Để sau</b> bỏ qua cảnh này tạm thời; <b class="ui">Bỏ cảnh này</b> huỷ cảnh.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chapter">
+  <h2><span class="num">9</span>Theo dõi tiến độ, lỗi và log</h2>
+  <figure><img src="img/24-project-done.jpg"><figcaption>Hình 9.1 · Phim đã xong: 56/56 ảnh, 16/16 video. Khung vàng là lời nhắc bước tiếp theo.</figcaption></figure>
+  <h3>Trạng thái một mục</h3>
+  <table>
+    <tr><th style="width:22%">Trạng thái</th><th>Ý nghĩa</th></tr>
+    <tr><td><span class="pill p-q">Chờ chạy</span></td><td>Đang đợi tới lượt, hoặc đợi ảnh gốc / ảnh tham chiếu được đổi tên.</td></tr>
+    <tr><td><span class="pill p-run">Đang tạo</span></td><td>Đang chạy trên Flow / API.</td></tr>
+    <tr><td><span class="pill p-rev">Chờ duyệt</span></td><td>Đã tải về thư mục chờ duyệt, đợi bạn duyệt.</td></tr>
+    <tr><td><span class="pill p-done">Đã đổi tên</span></td><td>Xong: file mang tên đúng trong Folder Ảnh / Video.</td></tr>
+    <tr><td><span class="pill p-err">Lỗi</span></td><td>Hết số lần thử. Dòng đỏ dưới trạng thái cho biết lý do. Sửa prompt rồi tạo lại, hoặc <b class="ui">Thử lại mục lỗi</b>.</td></tr>
+  </table>
+  <h3>Lỗi hay gặp</h3>
+  <table>
+    <tr><th style="width:32%">Hiện tượng</th><th>Cách xử lý</th></tr>
+    <tr><td>"Không còn tài khoản nào sẵn sàng"</td><td>Mọi tài khoản hết lượt / cần đăng nhập / tạm nghỉ. App tự chạy tiếp khi có tài khoản. Xem trang Tài khoản.</td></tr>
+    <tr><td>Flow báo "hoạt động bất thường"</td><td>Tài khoản tự nghỉ 30–45 phút, cảnh chuyển sang tài khoản khác. Hay bị thì chọn <b>Tốc độ thao tác: Chậm</b> và giảm "Số lệnh chạy cùng lúc".</td></tr>
+    <tr><td>Ô kết quả trên Flow báo "Không thành công"</td><td>App bấm ↻ thử lại đúng prompt đó, tối đa "Số lần bấm ↻" (mặc định 10).</td></tr>
+    <tr><td>Prompt bị từ chối (vi phạm chính sách)</td><td>Đổi tài khoản không giúp. Sửa prompt rồi <b class="ui">Lưu &amp; tạo lại</b>.</td></tr>
+    <tr><td>Video đứng ở "Chờ chạy"</td><td>Thiếu ảnh tham chiếu: duyệt và đổi tên ảnh, hoặc thêm ảnh có sẵn.</td></tr>
+    <tr><td>Chrome hiện hộp "Lưu thành" mỗi lần tải</td><td>Tắt "Hỏi vị trí lưu từng tệp" trong Chrome, và dùng extension 0.3.2 trở lên (tự gửi file thẳng cho app).</td></tr>
+    <tr><td>Bảng extension báo "Chưa kết nối"</td><td>Mở app. Chỉ chạy <b>một</b> app dùng extension tại một lúc (AI Video Studio dùng chung cổng).</td></tr>
+  </table>
+  <h3>Log để gửi người hỗ trợ</h3>
+  <p>Trang <b>Cài đặt</b> → khung Hệ thống → bấm dòng <b>Log</b> để mở thư mục log (<code>%LOCALAPPDATA%\FlowBatchStudio\logs</code>). Gửi file <code>app.log</code> và các file <code>worker-py-*.log</code>, kèm ảnh chụp màn hình lỗi.</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chapter">
+  <h2><span class="num">10</span>Cài đặt chung</h2>
+  <figure><img src="img/12-settings.jpg"><figcaption>Hình 10.1 · Trang Cài đặt. Bấm "Lưu cài đặt" ở cuối khung sau khi đổi.</figcaption></figure>
+  <table>
+    <tr><th style="width:32%">Ô</th><th>Khuyên dùng · ý nghĩa</th></tr>
+    <tr><td>Model ảnh trên Flow</td><td>Ví dụ <code>Nano Banana 2.1</code>. Ghi đúng tên như Flow hiển thị; để trống = giữ model Flow đang chọn.</td></tr>
+    <tr><td>Thinking level (ảnh)</td><td>Low.</td></tr>
+    <tr><td>Model video trên Flow</td><td>Ví dụ <code>Veo 3.1 - Fast</code>; để trống = giữ model đang chọn.</td></tr>
+    <tr><td>Số lần bấm ↻ khi Flow báo lỗi</td><td>10.</td></tr>
+    <tr><td>Flow nghi ngờ: nghỉ ít nhất / nhiều nhất</td><td>30 / 45 phút.</td></tr>
+    <tr><td>Tốc độ thao tác trên Flow</td><td>"Vừa, như người thật". Flow hay báo hoạt động bất thường thì chọn Chậm.</td></tr>
+    <tr><td>Số worker chạy song song</td><td>2–5 tuỳ RAM; phải ≥ số hồ sơ Chrome khi chạy nhiều tài khoản.</td></tr>
+    <tr><td>Thời gian chờ render tối đa</td><td>Quá thời gian này coi là lỗi tạm thời và thử lại (mặc định 15 phút).</td></tr>
+    <tr><td>Tài khoản hết quota nghỉ</td><td>Sau thời gian này tài khoản tự được dùng lại (mặc định 360 phút).</td></tr>
+    <tr><td>Ẩn trình duyệt khi chạy ngầm</td><td>Không (Google Flow có thể chặn chế độ ẩn).</td></tr>
+  </table>
+  <p>Khung <b>Hệ thống</b> cho biết số worker đang chạy và đường dẫn thư mục dữ liệu / log. Selector Google Flow nằm ở <code>C:\FlowBatchStudio\engine\selectors.json</code>: khi Flow đổi giao diện, người hỗ trợ sửa file này, không cần cài lại.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chapter">
+  <h2><span class="num">11</span>Những điểm cần lưu ý</h2>
+  <div class="note bad"><b class="t">Để không mất lượt tạo / credit vô ích</b>
+    <ul style="margin:4px 0 0">
+      <li>Duyệt xong và <b>Đổi tên</b> ảnh trước khi tạo video: video chỉ dùng ảnh đã đổi tên.</li>
+      <li>Mỗi lần làm lại / tạo lại là một lượt tạo mới. Ghi chú rõ hoặc sửa prompt trước khi làm lại.</li>
+      <li>Thử vài mục trước khi chạy cả phim, nhất là khi đổi model hoặc đổi prompt.</li>
+      <li>Tăng "Số lệnh chạy cùng lúc" từ từ (bắt đầu với 2): gửi dồn dễ bị Google để ý.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Không bấm / gõ trên tab Flow khi app đang điều khiển. Chỉ để một tab Flow cho mỗi hồ sơ Chrome.</li>
+    <li>Không đổi tên / xoá file trong thư mục chờ duyệt bằng tay (trừ kéo vào <code>lỗi</code>): app dựa vào số thứ tự để đổi tên.</li>
+    <li>Thư mục cài app không có chữ có dấu. Thư mục phim thì có dấu được.</li>
+    <li>Dữ liệu app (cơ sở dữ liệu, log, hồ sơ Chrome của tài khoản) nằm ở <code>%LOCALAPPDATA%\FlowBatchStudio</code>. Gỡ cài đặt <b>không</b> xoá thư mục này.</li>
+    <li>Khi gửi app cho người khác: chỉ gửi gói cài (Setup + hướng dẫn), <b>không</b> gửi thư mục dữ liệu ở trên (có phiên đăng nhập của bạn).</li>
+  </ul>
+
+  <h3 style="margin-top:18px">Câu hỏi thường gặp</h3>
+  <p><b>Có cần nhập mật khẩu Google vào app không?</b> Không. Bạn tự đăng nhập trên Chrome; app không lưu mật khẩu.</p>
+  <p><b>Đóng cửa sổ app thì sao?</b> App tắt. Mục đang tạo dở sẽ chạy lại từ đầu ở lần mở sau. Ảnh / video đã tải về không mất.</p>
+  <p><b>Sửa Excel sau khi đã nạp?</b> Trang Phim → <b class="ui">Nạp lại tất cả từ thư mục Omni</b>. Mục đổi prompt được đưa về hàng đợi; mục không đổi giữ nguyên.</p>
+  <p><b>Đã có sẵn một số ảnh nhân vật?</b> Đặt tên đúng ID rồi <b class="ui">Thêm ảnh có sẵn</b>: app không tạo lại những ảnh đó.</p>
+  <p><b>Một file đã đổi tên bị xoá nhầm?</b> Trang Phim → <b class="ui">Kiểm tra file thiếu/hỏng</b>: app tạo lại đúng mục đó.</p>
+  <p><b>Dùng được cùng lúc với AI Video Studio không?</b> Hai app dùng chung cổng của extension: mỗi lúc chỉ chạy một app ở chế độ Flow (Extension).</p>
+
+  <h3>Danh sách kiểm tra trước khi chạy cả phim</h3>
+  <ul class="checklist">
+    <li>Extension báo "Đã kết nối", đúng tài khoản Google, đã mở tab Flow.</li>
+    <li>Trang Tài khoản có ít nhất một tài khoản "Sẵn sàng".</li>
+    <li>Trang Phim không còn khung đỏ "Thiếu ảnh gốc" (hoặc đã thêm ảnh có sẵn).</li>
+    <li>Model ảnh / video trong Cài đặt đúng tên như trên Flow.</li>
+    <li>Đã thử 2–3 ảnh và thấy kết quả đúng ý.</li>
+  </ul>
+</section>
+
+</body>
+</html>
